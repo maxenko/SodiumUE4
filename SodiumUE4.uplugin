@@ -2,6 +2,7 @@
 	"FileVersion": 3,
 	"Version": 3,
 	"VersionName": "2.0",
+	"EngineVersion": "5.9.0",
 	"FriendlyName": "SodiumUE4",
 	"Description": "Encryption, signatures, password hashing and encrypted save games for Blueprint and C++, based on libsodium.",
 	"Category": "Encryption",
