@@ -1,4 +1,4 @@
-// Copyright (c) Max Enko. Licensed under the MIT License.
+// Copyright (c) 2027 Max Enko. Licensed under the MIT License.
 
 using System.IO;
 using UnrealBuildTool;
@@ -37,12 +37,15 @@ public class SodiumUE4Lib : ModuleRules
 
 		PublicDependencyModuleNames.Add("Core");
 
+		// For version.h, which upstream generates when it is configured.
+		string LibsodiumGenerated = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "ThirdParty", "libsodium_generated"));
+
 		PublicIncludePaths.Add(LibsodiumInclude);
+		PublicIncludePaths.Add(LibsodiumGenerated);
 		PrivateIncludePaths.Add(Path.Combine(LibsodiumInclude, "sodium"));
 		// The generated wrappers include libsodium's .c files relative to this folder.
 		PrivateIncludePaths.Add(LibsodiumSource);
-		// For the generated version.h.
-		PrivateIncludePaths.Add(Path.Combine(ModuleDirectory, "Public", "sodium"));
+		PrivateIncludePaths.Add(Path.Combine(LibsodiumGenerated, "sodium"));
 
 		// Modular targets (the editor) put libsodium in this module's DLL. Everything else links it statically.
 		if (Target.LinkType == TargetLinkType.Monolithic)

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SUBMODULE = ROOT / "Source" / "ThirdParty" / "libsodium"
 SOURCES = SUBMODULE / "src" / "libsodium"
 WRAPPERS = ROOT / "Source" / "SodiumUE4Lib" / "Private" / "libsodium"
-VERSION_HEADER = ROOT / "Source" / "SodiumUE4Lib" / "Public" / "sodium" / "version.h"
+VERSION_HEADER = ROOT / "Source" / "ThirdParty" / "libsodium_generated" / "sodium" / "version.h"
 
 
 def write(path, text):
