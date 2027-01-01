@@ -1,4 +1,4 @@
-// Copyright (c) Max Enko. Licensed under the MIT License.
+// Copyright (c) 2027 Max Enko. Licensed under the MIT License.
 
 #include "SodiumUE4BlueprintInterface.h"
 

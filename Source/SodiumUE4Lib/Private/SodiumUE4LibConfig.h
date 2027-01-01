@@ -1,4 +1,4 @@
-// Copyright (c) Max Enko. Licensed under the MIT License.
+// Copyright (c) 2027 Max Enko. Licensed under the MIT License.
 
 // Replaces the config.h that libsodium's configure script would write. Every generated wrapper includes it first.
 // It tests compiler macros instead of Unreal platforms, because one Mac or Android build can target several CPUs.

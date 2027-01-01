@@ -1,4 +1,4 @@
-// Copyright (c) Max Enko. Licensed under the MIT License.
+// Copyright (c) 2027 Max Enko. Licensed under the MIT License.
 
 // Blueprint nodes for operations that are too slow for the game thread. They work on a background thread and then
 // continue on the game thread.
