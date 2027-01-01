@@ -1,23 +1,33 @@
 {
 	"FileVersion": 3,
-	"Version": 2,
-	"VersionName": "1.1",
+	"Version": 3,
+	"VersionName": "2.0",
 	"FriendlyName": "SodiumUE4",
-	"Description": "Easy to use encryption plugin for UE4.",
+	"Description": "Encryption, signatures, password hashing and encrypted save games for Blueprint and C++, based on libsodium.",
 	"Category": "Encryption",
 	"CreatedBy": "Max Enko",
 	"CreatedByURL": "https://github.com/maxenko",
 	"DocsURL": "https://github.com/maxenko/SodiumUE4",
 	"MarketplaceURL": "",
-	"SupportURL": "https://github.com/maxenko/SodiumUE4",
+	"SupportURL": "https://github.com/maxenko/SodiumUE4/issues",
 	"EnabledByDefault": false,
 	"CanContainContent": false,
 	"IsBetaVersion": false,
 	"Installed": false,
 	"Modules": [
 		{
+			"Name": "SodiumUE4Lib",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
 			"Name": "SodiumUE4",
 			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
+			"Name": "SodiumUE4Tests",
+			"Type": "Editor",
 			"LoadingPhase": "Default"
 		}
 	]

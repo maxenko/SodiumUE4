@@ -287,3 +287,12 @@ $RECYCLE.BIN/
 *.tlog
 *.lastbuildstate
 *.opendb
+
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# Editor swap files
+*.swp
