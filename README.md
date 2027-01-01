@@ -12,19 +12,23 @@ Tested on Win64, in the editor and in Shipping builds. The build files also cove
 
 ## Installation
 
+### Ready-built for Win64
+
+1. Download the zip for your engine from the [releases](https://github.com/maxenko/SodiumUE4/releases) and extract it into your project's `Plugins` folder. Create the folder if it does not exist.
+2. Enable **SodiumUE4** in *Edit > Plugins*, or in your `.uproject` file, and restart the editor.
+
+The editor needs nothing else. To package your game, you need Visual Studio with the C++ workload, even if your project has no C++ code of its own.
+
+### From source
+
 1. Clone the branch for your engine into your project's `Plugins` folder. `--recursive` matters, because libsodium is a submodule. GitHub's *Download ZIP* leaves it out.
 
        git clone --recursive -b 5.9 https://github.com/maxenko/SodiumUE4.git
 
 2. Enable **SodiumUE4** in *Edit > Plugins*, or in your `.uproject` file.
 3. Open the project and let the editor build the plugin. You need Visual Studio with the C++ workload. libsodium is compiled along with the plugin, so there is no separate build step.
-4. To use it from C++, add `"SodiumUE4"` to the dependencies in your `.Build.cs` file.
 
-If your project has no C++ code, the editor cannot package it with a plugin in source form. Build the plugin first and put the result into `Plugins` instead:
-
-    <Engine>\Engine\Build\BatchFiles\RunUAT.bat BuildPlugin -Plugin=<path>\SodiumUE4.uplugin -Package=<output folder> -TargetPlatforms=Win64
-
-On 4.27, add `-VS2019`. Without it, Unreal insists on Visual Studio 2017. With it, Unreal uses the version you have, and 2022 and 2026 work too.
+To use the plugin from C++, add `"SodiumUE4"` to the dependencies in your `.Build.cs` file.
 
 ## Which function do I need?
 
@@ -592,6 +596,13 @@ The tests are in *Tools > Session Frontend > Automation* under **SodiumUE4**. To
     UnrealEditor-Cmd.exe <project> -ExecCmds="Automation RunTests SodiumUE4;Quit" -unattended -nullrhi
 
 To update libsodium, follow the instructions in [`Scripts/update_libsodium_wrappers.py`](Scripts/update_libsodium_wrappers.py).
+
+To make a ready-built version, run this with the engine it is for:
+
+    <Engine>\Engine\Build\BatchFiles\RunUAT.bat BuildPlugin -Plugin=<path>\SodiumUE4.uplugin -Package=<output folder> -TargetPlatforms=Win64
+
+- On 4.27, add `-VS2019`. Without it, Unreal insists on Visual Studio 2017. With it, Unreal uses the version you have, and 2022 and 2026 work too.
+- Afterwards, add `"EnabledByDefault": false` to the `.uplugin` file in the output folder. Unreal removes it, and without it, games without C++ code are packaged without the plugin.
 
 ## License
 
