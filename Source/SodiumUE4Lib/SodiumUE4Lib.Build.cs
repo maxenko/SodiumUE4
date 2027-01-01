@@ -11,7 +11,8 @@ public class SodiumUE4Lib : ModuleRules
 {
 	public SodiumUE4Lib(ReadOnlyTargetRules Target) : base(Target)
 	{
-		string LibsodiumInclude = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "ThirdParty", "libsodium", "src", "libsodium", "include"));
+		string LibsodiumSource = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "ThirdParty", "libsodium", "src", "libsodium"));
+		string LibsodiumInclude = Path.Combine(LibsodiumSource, "include");
 
 		if (!File.Exists(Path.Combine(LibsodiumInclude, "sodium.h")))
 		{
@@ -38,6 +39,8 @@ public class SodiumUE4Lib : ModuleRules
 
 		PublicIncludePaths.Add(LibsodiumInclude);
 		PrivateIncludePaths.Add(Path.Combine(LibsodiumInclude, "sodium"));
+		// The generated wrappers include libsodium's .c files relative to this folder.
+		PrivateIncludePaths.Add(LibsodiumSource);
 		// For the generated version.h.
 		PrivateIncludePaths.Add(Path.Combine(ModuleDirectory, "Public", "sodium"));
 
