@@ -604,6 +604,8 @@ To make a ready-built version, run this with the engine it is for:
 - On 4.27, add `-VS2019`. Without it, Unreal insists on Visual Studio 2017. With it, Unreal uses the version you have, and 2022 and 2026 work too.
 - Afterwards, add `"EnabledByDefault": false` to the `.uplugin` file in the output folder. Unreal removes it, and without it, games without C++ code are packaged without the plugin.
 
+To make the package for Fab, follow [`Docs/FabListing.md`](Docs/FabListing.md).
+
 ## License
 
 [MIT](LICENSE). libsodium uses the [ISC license](https://github.com/jedisct1/libsodium/blob/master/LICENSE).

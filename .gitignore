@@ -294,5 +294,8 @@ DerivedDataCache/
 Intermediate/
 Saved/
 
+# Output of Scripts/make_fab_package.py
+FabUpload/
+
 # Editor swap files
 *.swp
