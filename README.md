@@ -24,6 +24,8 @@ If your project has no C++ code, the editor cannot package it with a plugin in s
 
     <Engine>\Engine\Build\BatchFiles\RunUAT.bat BuildPlugin -Plugin=<path>\SodiumUE4.uplugin -Package=<output folder> -TargetPlatforms=Win64
 
+On 4.27, add `-VS2019`. Without it, Unreal insists on Visual Studio 2017. With it, Unreal uses the version you have, and 2022 and 2026 work too.
+
 ## Which function do I need?
 
 | I want to | Blueprint node | C++ (`FSodium`) |
