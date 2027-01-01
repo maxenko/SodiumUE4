@@ -5,7 +5,7 @@ Run it on a release branch, because Fab wants a separate upload for every engine
 
     git checkout 5.9
     git submodule update --init
-    python Scripts/make_fab_package.py --output <folder> --fab-id <ID at the end of the listing's URL>
+    python Scripts/make_fab_package.py --fab-id <ID at the end of the listing's URL>
 
 Fab only allows letters, digits and underscores in file names, wants the publisher's name and the year in every source
 file, and accepts nothing that is unused. That does not fit an untouched libsodium submodule, so this script changes a
@@ -92,7 +92,7 @@ def find_problems(package, publisher, year):
 
 def main():
     parser = argparse.ArgumentParser(description="Makes a zip of the plugin for Fab.")
-    parser.add_argument("--output", type=Path, required=True, help="folder for the package, outside the repository")
+    parser.add_argument("--output", type=Path, default=ROOT / "FabUpload", help="folder for the zip")
     parser.add_argument("--fab-id", help="ID at the end of the listing's URL in the publisher portal")
     parser.add_argument("--publisher", default="Max Enko", help="name as it appears on Fab")
     parser.add_argument("--year", type=int, default=datetime.date.today().year, help="year of publishing")
@@ -106,8 +106,6 @@ def main():
     if not (libsodium / "LICENSE").exists():
         sys.exit("libsodium is missing. Run: git submodule update --init")
     output = args.output.resolve()
-    if output == ROOT or ROOT in output.parents:
-        sys.exit("The output folder must be outside the repository.")
 
     short_version = ".".join(engine_version.split(".")[:2])
     package = output / f"UE{short_version}" / PLUGIN
@@ -146,6 +144,7 @@ def main():
         for path in sorted(package.rglob("*")):
             if path.is_file():
                 handle.write(path, path.relative_to(package.parent).as_posix())
+    shutil.rmtree(package.parent)
     print(f"Wrote {archive}")
     if not args.fab_id:
         print("FabURL is missing. Create the listing, then run this again with --fab-id before you submit it.")
